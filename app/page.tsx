@@ -139,12 +139,26 @@ const homepageFaqSchema = {
   ]
 };
 
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  'name': 'WaTask',
+  'applicationCategory': 'BusinessApplication',
+  'operatingSystem': 'Web',
+  'url': 'https://www.watask.com',
+  'description': 'Send campaigns into many existing WhatsApp groups. Organize collections, pace delivery, and run multi-group ops for agencies and communities.'
+};
+
 export default function HomePage() {
   return (
     <div className="theme-dark bg-bg-primary">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageFaqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationSchema) }}
       />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-grid-pattern py-20 sm:py-32">
